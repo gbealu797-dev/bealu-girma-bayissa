@@ -130,6 +130,8 @@ function CopyableContactCard({ icon, label, value, href, onCopy, copied }) {
 /* ─── Main Contact Section (Option 1: Interactive Developer Hub) ────────── */
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [errors, setErrors] = useState({});
@@ -177,7 +179,7 @@ export function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
@@ -205,13 +207,37 @@ export function Contact() {
     }
 
     setErrors({});
-    const encodedSubject = encodeURIComponent(subject);
-    const encodedBody = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    );
-    window.location.href = `mailto:${emailAddress}?subject=${encodedSubject}&body=${encodedBody}`;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setSubmitError("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${emailAddress}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _subject: subject,
+          message,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      form.reset();
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        "Could not send directly right now. You can try again or click below to send via your email app."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -361,9 +387,9 @@ export function Contact() {
                     <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl mb-4">
                       ✓
                     </div>
-                    <h4 className="text-white font-bold text-xl mb-1.5">Message Ready!</h4>
+                    <h4 className="text-white font-bold text-xl mb-1.5">Message Sent!</h4>
                     <p className="text-slate-400 text-sm max-w-sm mb-4">
-                      Your default email application has opened with your message pre-filled. I'll get back to you soon.
+                      Thanks for reaching out! Your message has been sent directly to my inbox. I'll get back to you soon.
                     </p>
                     <button
                       type="button"
@@ -465,13 +491,26 @@ export function Contact() {
                       )}
                     </div>
 
+                    {submitError && (
+                      <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs space-y-1.5">
+                        <p>{submitError}</p>
+                        <a
+                          href={`mailto:${emailAddress}`}
+                          className="inline-block font-semibold text-primary-400 hover:text-primary-300 underline"
+                        >
+                          Open email app instead →
+                        </a>
+                      </div>
+                    )}
+
                     {/* Submit Button */}
                     <button
                       type="submit"
-                      className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-500 active:bg-primary-700 text-white font-semibold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-primary-900/30 hover:shadow-primary-800/50 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-slate-950"
+                      disabled={isSubmitting}
+                      className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-500 active:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-primary-900/30 hover:shadow-primary-800/50 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-slate-950"
                     >
                       <IconSend className="w-4 h-4" />
-                      <span>Send Message</span>
+                      <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                     </button>
                   </form>
                 )}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="line1" x1="80" y1="240" x2="560" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg1)"/>
+  <g opacity="0.12" stroke="#94a3b8" stroke-width="1">
+    <line x1="60" y1="80" x2="580" y2="80"/>
+    <line x1="60" y1="140" x2="580" y2="140"/>
+    <line x1="60" y1="200" x2="580" y2="200"/>
+    <line x1="60" y1="260" x2="580" y2="260"/>
+    <line x1="140" y1="50" x2="140" y2="300"/>
+    <line x1="280" y1="50" x2="280" y2="300"/>
+    <line x1="420" y1="50" x2="420" y2="300"/>
+    <line x1="560" y1="50" x2="560" y2="300"/>
+  </g>
+  <!-- Pipeline Nodes -->
+  <rect x="64" y="60" width="110" height="44" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="119" y="87" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Raw Dataset</text>
+  <path d="M174 82 H214" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="214" y="60" width="120" height="44" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="274" y="87" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Preprocessing</text>
+  <path d="M334 82 H374" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="374" y="60" width="110" height="44" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="429" y="87" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">ML Model</text>
+  <!-- Accuracy Curve -->
+  <path d="M80 265 C150 250, 210 190, 290 175 C370 160, 440 135, 560 120" stroke="url(#line1)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="150" cy="236" r="5" fill="#38bdf8"/>
+  <circle cx="290" cy="175" r="5" fill="#60a5fa"/>
+  <circle cx="430" cy="142" r="5" fill="#818cf8"/>
+  <circle cx="560" cy="120" r="6" fill="#34d399"/>
+  <rect x="440" y="210" width="140" height="68" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#334155"/>
+  <text x="458" y="236" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">MODEL ACCURACY</text>
+  <text x="458" y="262" fill="#34d399" font-family="system-ui, sans-serif" font-size="22" font-weight="700">94.8%</text>
+</svg>

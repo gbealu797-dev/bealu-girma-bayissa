@@ -40,9 +40,9 @@ export const personalInfo = {
     "Developing real-world projects using Python",
   ],
   approach: [
-    "Building scalable software systems",
-    "Learning machine learning workflows",
-    "Improving data visualization skills",
-    "Developing real-world projects using Python",
+    "Writing clean, maintainable, and modular code",
+    "Turning raw data into clear, actionable insights",
+    "Designing user-centered, responsive web interfaces",
+    "Testing, iterating, and continuously learning",
   ],
 };

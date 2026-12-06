@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <!-- Browser Window -->
+  <rect x="64" y="44" width="512" height="272" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="64" y="44" width="512" height="34" rx="14" fill="#0f172a"/>
+  <circle cx="88" cy="61" r="5" fill="#ef4444"/>
+  <circle cx="106" cy="61" r="5" fill="#f59e0b"/>
+  <circle cx="124" cy="61" r="5" fill="#10b981"/>
+  <rect x="180" y="53" width="280" height="16" rx="8" fill="#1e293b"/>
+  <!-- Sidebar & Cards -->
+  <rect x="82" y="96" width="110" height="200" rx="8" fill="#0f172a"/>
+  <rect x="96" y="114" width="82" height="12" rx="4" fill="#3b82f6"/>
+  <rect x="96" y="138" width="66" height="10" rx="4" fill="#334155"/>
+  <rect x="96" y="158" width="74" height="10" rx="4" fill="#334155"/>
+  <rect x="96" y="178" width="60" height="10" rx="4" fill="#334155"/>
+  <!-- Main Content -->
+  <rect x="210" y="96" width="165" height="90" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.5"/>
+  <rect x="226" y="114" width="70" height="10" rx="4" fill="#60a5fa"/>
+  <rect x="226" y="134" width="120" height="8" rx="4" fill="#334155"/>
+  <rect x="226" y="150" width="95" height="8" rx="4" fill="#334155"/>
+  <rect x="391" y="96" width="165" height="90" rx="10" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+  <rect x="407" y="114" width="70" height="10" rx="4" fill="#34d399"/>
+  <rect x="407" y="134" width="120" height="8" rx="4" fill="#334155"/>
+  <rect x="407" y="150" width="95" height="8" rx="4" fill="#334155"/>
+  <!-- API Bar -->
+  <rect x="210" y="202" width="346" height="94" rx="10" fill="#0f172a" stroke="#334155"/>
+  <rect x="226" y="220" width="54" height="20" rx="6" fill="#10b981" fill-opacity="0.2"/>
+  <text x="253" y="234" fill="#34d399" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">200 OK</text>
+  <text x="292" y="234" fill="#cbd5e1" font-family="monospace" font-size="12">GET /api/v1/analytics</text>
+  <rect x="226" y="254" width="290" height="8" rx="4" fill="#1e293b"/>
+  <rect x="226" y="270" width="210" height="8" rx="4" fill="#1e293b"/>
+</svg>
