@@ -1,119 +1,66 @@
-# My Portfolio
+# Bealu Girma — Portfolio Website
 
-A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
+Personal portfolio website for **Bealu Girma** (5th Year Software Engineering Student at Haramaya University), showcasing Data Science, Machine Learning, and Full-Stack Web Development work.
 
-## 🚀 Tech Stack
+## Tech Stack
 
-- **React 18** - Modern React with hooks
-- **Vite** - Fast build tool and dev server
-- **Tailwind CSS** - Utility-first CSS framework
-- **JavaScript** - ES6+ features
+- **React 18** — Component-based UI with custom hooks (`useActiveSection`, `useInView`, `useScroll`)
+- **Vite 6** — Fast development server and production bundler
+- **Tailwind CSS 3** — Responsive utility-first styling
+- **FormSubmit** — Direct contact form submission with client-side validation and `mailto:` fallback
 
-## 📁 Project Structure
+## Features
 
-```
+- **Floating Navigation Bar** — Active section tracking with animated underline indicators and mobile drawer
+- **Hero & About Sections** — Introduction, highlights, and current focus areas
+- **Skills & Tech Stack** — Categorized technical skills
+- **Featured Projects** — 2×2 project showcase with custom SVG previews, tech tags, status badges, and repository links
+- **Experience & Education** — Timeline of academic background and experience
+- **Interactive Contact Hub** — One-click copy for email/phone plus a validated direct message form
+
+## Project Structure
+
+```text
 my-portfolio/
-├── public/              # Static assets (images, favicon, resume)
+├── public/
+│   └── images/
+│       ├── profile.png
+│       └── projects/        # Custom SVG project previews
 ├── src/
-│   ├── assets/         # Images, icons, fonts
-│   ├── components/     # Reusable UI components
-│   ├── sections/       # Page sections (Hero, About, Skills, etc.)
-│   ├── data/           # Content data files
-│   ├── hooks/          # Custom React hooks
-│   ├── utils/          # Helper functions and constants
-│   ├── styles/         # Additional CSS files
-│   ├── App.jsx         # Main app component
-│   ├── main.jsx        # React entry point
-│   └── index.css       # Global styles
-├── index.html          # HTML template
-├── package.json        # Dependencies and scripts
-├── vite.config.js      # Vite configuration
-└── tailwind.config.js  # Tailwind configuration
+│   ├── components/          # Navbar, Footer, ProjectCard, SkillCard, etc.
+│   ├── data/                # personalInfo.js, skills.js, projects.js, experience.js
+│   ├── hooks/               # useActiveSection, useInView, useScroll
+│   ├── sections/            # Hero, About, Skills, Projects, Experience, Contact
+│   └── utils/               # Constants and animation helpers
+├── index.html
+├── package.json
+├── tailwind.config.js
+└── vite.config.js
 ```
 
-## 🛠️ Prerequisites
+## Getting Started
 
-- **Node.js** (v18 or higher)
-- **npm** (comes with Node.js)
-
-## 📦 Installation
-
-1. Clone or download this repository
-2. Navigate to the project directory:
-   ```bash
-   cd my-portfolio
-   ```
-3. Install dependencies:
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-## 💻 Development
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in your browser.
 
-Start the development server:
+3. Build for production:
+   ```bash
+   npm run build
+   ```
 
-```bash
-npm run dev
-```
+## Deployment (Vercel)
 
-The site will be available at `http://localhost:5173`
+When importing this repository into Vercel, set the **Root Directory** to `my-portfolio`. Vercel will automatically detect Vite (`npm run build`, output directory `dist`).
 
-## 🏗️ Build
+## Contact
 
-Create a production build:
-
-```bash
-npm run build
-```
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## 📝 Customization
-
-### Personal Information
-Edit files in `src/data/`:
-- `personalInfo.js` - Name, bio, contact details
-- `skills.js` - Technical skills
-- `projects.js` - Portfolio projects
-- `experience.js` - Work experience and education
-
-### Styling
-- Global styles: `src/index.css`
-- Tailwind config: `tailwind.config.js`
-- Component-specific styles: Use Tailwind utility classes
-
-### Components
-Reusable components are in `src/components/`:
-- `Navbar.jsx` - Navigation bar
-- `Footer.jsx` - Page footer
-- `Button.jsx` - Reusable buttons
-- `ProjectCard.jsx` - Project display cards
-- `SkillCard.jsx` - Skill display cards
-- And more...
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-1. Push your code to GitHub
-2. Import your repository in Vercel
-3. Vercel will auto-detect Vite and deploy
-
-### Manual Build
-1. Run `npm run build`
-2. Upload the `dist/` folder to your hosting provider
-
-## 📄 License
-
-This project is open source and available for personal use.
-
-## 🤝 Contributing
-
-This is a personal portfolio project, but suggestions are welcome!
-
----
-
-**Built with ❤️ using React and Vite**
+- **Email:** gbealu94@gmail.com
+- **GitHub:** [@bealu-girma-bayissa](https://github.com/bealu-girma-bayissa)
